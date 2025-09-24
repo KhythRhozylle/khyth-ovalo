@@ -1,0 +1,708 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About Ralphs Footwear - Premium Quality Since 1998{% endblock %}
+
+{% block body %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Notable:wght@400&family=Inter:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap');
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Raleway', sans-serif;
+        line-height: 1.6;
+        color: #2C2C2C;
+        background: #d5cbc0;
+        overflow-x: hidden;
+    }
+    
+    /* Navigation Bar */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(68, 49, 43, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .nav-logo {
+        font-family: 'Notable', sans-serif;
+        font-size: 1.5rem;
+        color: white;
+        text-decoration: none;
+        letter-spacing: 1px;
+    }
+    
+    .nav-logo span {
+        color: #8B7355;
+    }
+    
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+    }
+    
+    .nav-item a {
+        color: white;
+        text-decoration: none;
+        font-family: 'Raleway', sans-serif;
+        font-weight: 400;
+        transition: color 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+    
+    .nav-item a:hover,
+    .nav-item.active a {
+        color: #8B7355;
+        background: rgba(139, 115, 85, 0.1);
+    }
+    
+    .nav-cta {
+        background: #8B7355 !important;
+        color: white !important;
+        padding: 0.8rem 1.5rem !important;
+        border-radius: 25px !important;
+        font-weight: 600 !important;
+    }
+    
+    .nav-cta:hover {
+        background: #6d5a44 !important;
+        color: white !important;
+    }
+    
+    /* Hero Section with Isometric Pattern */
+    .hero-section {
+        height: 100vh;
+        background: 
+            linear-gradient(rgba(68, 49, 43, 0.04), rgba(68, 49, 43, 0.04)),
+            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 173" width="200" height="173"><defs><pattern id="cubes" x="0" y="0" width="100" height="86.6" patternUnits="userSpaceOnUse"><g stroke="white" stroke-width="0.8" fill="none" opacity="0.12"><path d="M 50,14.4 L 75,28.85 L 50,43.3 L 25,28.85 Z"/><path d="M 25,28.85 L 50,43.3 L 25,57.75 L 0,43.3 Z"/><path d="M 50,43.3 L 75,57.75 L 50,72.2 L 25,57.75 Z"/><path d="M 75,28.85 L 100,43.3 L 75,57.75 L 50,43.3 Z"/><path d="M 0,43.3 L 25,57.75 L 0,72.2 L -25,57.75 Z"/><path d="M 100,43.3 L 125,57.75 L 100,72.2 L 75,57.75 Z"/></g></pattern></defs><rect width="200" height="173" fill="%23d5cbc0"/><rect width="200" height="173" fill="url(%23cubes)"/></svg>') 
+            center/200px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-content {
+        max-width: 900px;
+        padding: 0 2rem;
+        z-index: 10;
+    }
+    
+    .hero-badge {
+        display: inline-block;
+        background: rgba(139, 115, 85, 0.9);
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+    
+    .hero-title {
+  font-family: 'Notable', sans-serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  color: #44312b;
+    }
+    
+    .hero-subtitle {
+        font-family: 'Raleway', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin-bottom: 3rem;
+        line-height: 1.6;
+        color: #44312b;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 3rem;
+    }
+    
+    .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .hero-btn {
+        display: inline-block;
+        padding: 1.2rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-family: 'Raleway', sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+    
+    .hero-btn.primary {
+        background: #8B7355;
+        color: white;
+        box-shadow: 0 10px 30px rgba(139, 115, 85, 0.3);
+    }
+    
+    .hero-btn.primary:hover {
+        background: #6d5a44;
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(139, 115, 85, 0.4);
+    }
+    
+    .hero-btn.secondary {
+        background: transparent;
+        color: #44312b;
+        border: 2px solid #44312b;
+    }
+    
+    .hero-btn.secondary:hover {
+        background: #44312b;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .slide-indicators {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .slide-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(68, 49, 43, 0.3);
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    
+    .slide-indicator.active {
+        background: #44312b;
+    }
+    
+    /* Logo Section */
+    .logo-section {
+        background: #44312b;
+        padding: 3rem 0;
+        text-align: center;
+    }
+    
+    .logo-image {
+        max-width: 200px;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    /* Story Section */
+    .story-section {
+        padding: 8rem 0;
+        background: #d5cbc0;
+    }
+    
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+    
+    .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: center;
+    }
+    
+    .story-content {
+        padding-right: 2rem;
+    }
+    
+    .section-badge {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: #44312b;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        display: block;
+    }
+    
+    .story-title {
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 600;
+        color: #2C2C2C;
+        line-height: 1.2;
+        margin-bottom: 3rem;
+    }
+    
+    .story-text {
+        font-family: 'Raleway', sans-serif;
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 2rem;
+        line-height: 1.8;
+        position: relative;
+        padding-left: 2rem;
+    }
+    
+    .story-text::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(180deg, #44312b, #8B7355, #44312b);
+        border-radius: 2px;
+    }
+    
+    .story-visual {
+        position: relative;
+        height: 600px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #44312b, #8B7355);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(68, 49, 43, 0.2);
+    }
+    
+    .visual-element {
+        position: relative;
+        width: 400px;
+        height: 400px;
+        border: 2px solid rgba(213, 203, 192, 0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(213, 203, 192, 0.1);
+        backdrop-filter: blur(20px);
+    }
+    
+    .shoe-icon {
+        font-size: 6rem;
+        opacity: 0.8;
+        color: white;
+    }
+    
+    /* Values Section */
+    .values-section {
+        padding: 8rem 0;
+        background: white;
+    }
+    
+    .values-header {
+        text-align: center;
+        margin-bottom: 6rem;
+    }
+    
+    .values-title {
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 600;
+        color: #2C2C2C;
+        margin-bottom: 2rem;
+    }
+    
+    .values-subtitle {
+        font-family: 'Raleway', sans-serif;
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+    }
+    
+    .value-card {
+        background: white;
+        padding: 3rem 2rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(68, 49, 43, 0.1);
+        border-top: 4px solid #44312b;
+        transition: all 0.3s ease;
+    }
+    
+    .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(68, 49, 43, 0.15);
+    }
+    
+    .value-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #44312b, #8B7355);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 2rem;
+        color: white;
+    }
+    
+    .value-title {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #2C2C2C;
+        margin-bottom: 1rem;
+    }
+    
+    .value-description {
+        font-family: 'Raleway', sans-serif;
+        color: #666;
+        line-height: 1.6;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+        background: #44312b;
+        color: white;
+        padding: 6rem 0;
+        text-align: center;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-family: 'Notable', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 400;
+        color: #8B7355;
+        display: block;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .stat-label {
+        font-family: 'Raleway', sans-serif;
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 300;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #44312b 0%, #553c34 100%);
+        color: white;
+        padding: 6rem 0;
+        text-align: center;
+    }
+    
+    .cta-title {
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 600;
+        margin-bottom: 2rem;
+    }
+    
+    .cta-text {
+        font-family: 'Raleway', sans-serif;
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 3rem;
+    }
+    
+    .cta-button {
+        display: inline-block;
+        background: #8B7355;
+        color: white;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-family: 'Raleway', sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .cta-button:hover {
+        background: #6d5a44;
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 968px) {
+        .nav-menu {
+            display: none;
+        }
+        
+        .hero-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .hero-btn {
+            width: 250px;
+            text-align: center;
+        }
+        
+        .story-grid {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            text-align: center;
+        }
+        
+        .story-content {
+            padding-right: 0;
+        }
+        
+        .story-visual {
+            height: 400px;
+        }
+        
+        .visual-element {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .values-grid {
+            grid-template-columns: 1fr;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .container {
+            padding: 0 1rem;
+        }
+        
+        .nav-container {
+            padding: 0 1rem;
+        }
+        
+        .hero-section {
+            padding: 2rem 0;
+        }
+        
+        .story-section,
+        .values-section,
+        .stats-section,
+        .cta-section {
+            padding: 4rem 0;
+        }
+        
+        .story-text {
+            padding-left: 1rem;
+        }
+        
+        .hero-title {
+            font-size: 2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">Ralphs<span>Footwear</span></a>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#home">Home</a></li>
+            <li class="nav-item active"><a href="#about">About</a></li>
+            <li class="nav-item"><a href="#products">Products</a></li>
+            <li class="nav-item"><a href="#services">Services</a></li>
+            <li class="nav-item"><a href="#contact">Contact</a></li>
+            <li class="nav-item"><a href="#shop" class="nav-cta">Shop Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section with Isometric Pattern -->
+<div class="hero-section">
+    <div class="hero-content">
+        <span class="hero-badge">Premium Footwear Since 1998</span>
+        <h1 class="hero-title">Why Wait? Choose Quality Right Now!</h1>
+        <p class="hero-subtitle">
+            Transform your style with Ralphs Footwear – the premium collection crafted for modern professionals who demand excellence in every step.
+        </p>
+        <div class="hero-buttons">
+            <a href="#collection" class="hero-btn primary">Explore Collection</a>
+            <a href="#story" class="hero-btn secondary">Learn Our Story</a>
+        </div>
+    </div>
+    <div class="slide-indicators">
+        <div class="slide-indicator active"></div>
+        <div class="slide-indicator"></div>
+        <div class="slide-indicator"></div>
+    </div>
+</div>
+
+<!-- Logo Section -->
+<div class="logo-section">
+    <div class="container">
+        <!-- INSERT YOUR LOGO IMAGE HERE -->
+        <img src="/ralphs-logo.png" alt="Ralphs Footwear Logo" class="logo-image">
+    </div>
+</div>
+
+<!-- Story Section -->
+<div class="story-section" id="story">
+    <div class="container">
+        <div class="story-grid">
+            <div class="story-content">
+                <span class="section-badge">Our Heritage</span>
+                <h2 class="story-title">Crafting Excellence Through Footwear's Art</h2>
+                <p class="story-text">
+                    Born from a profound appreciation for quality craftsmanship, Ralphs Footwear represents more than a shoe store—we are custodians of comfort, architects of style, and translators of personal expression through the artistry of footwear.
+                </p>
+                <p class="story-text">
+                    Every pair tells a story, every stitch carries purpose. Our journey began with a simple belief: that shoes possess an unparalleled ability to transform confidence and express individuality, creating connections between comfort and style that elevate everyday moments.
+                </p>
+            </div>
+            <div class="story-visual">
+                <div class="visual-element">
+                    <div class="shoe-icon">👟</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Values Section -->
+<div class="values-section">
+    <div class="container">
+        <div class="values-header">
+            <h2 class="values-title">What Sets Us Apart</h2>
+            <p class="values-subtitle">
+                Our commitment extends beyond creating beautiful shoes—we cultivate experiences that resonate with quality, comfort, and timeless style.
+            </p>
+        </div>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🏆</div>
+                <h3 class="value-title">Premium Quality</h3>
+                <p class="value-description">We source only the finest materials and work with skilled craftsmen to ensure every pair meets our exacting standards for durability and comfort.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">👞</div>
+                <h3 class="value-title">Timeless Design</h3>
+                <p class="value-description">Our designs balance classic elegance with contemporary trends, creating footwear that transcends seasonal fashion and remains stylish year after year.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">💎</div>
+                <h3 class="value-title">Perfect Fit</h3>
+                <p class="value-description">Every shoe is designed with comfort in mind, providing the perfect balance of style and all-day wearability for the modern lifestyle.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">25+</span>
+                <span class="stat-label">Years Excellence</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">50K+</span>
+                <span class="stat-label">Happy Customers</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">200+</span>
+                <span class="stat-label">Unique Styles</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <span class="stat-label">Satisfaction Rate</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <div class="container">
+        <h2 class="cta-title">Ready to Find Your Perfect Pair?</h2>
+        <p class="cta-text">
+            Discover our collection and experience the comfort and style that has made Ralphs Footwear a trusted name for generations.
+        </p>
+        <a href="#collection" class="cta-button">Explore Collection</a>
+    </div>
+</div>
+{% endblock %}
